@@ -258,17 +258,17 @@
       <self_collide>false</self_collide>
     </model>
     <include>
-      <uri>file:///home/ros2/.gz/fuel/fuel.gazebosim.org/openrobotics/models/aws_robomaker_warehouse_shelff_01/4</uri>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri>
       <name>aws_robomaker_warehouse_ShelfF_01</name>
       <pose>-0.96008199453353882 3.2578999996185303 -0.18097999691963196 0 0 -1.5938992968920487</pose>
     </include>
     <include>
-      <uri>file:///home/ros2/.gz/fuel/fuel.gazebosim.org/openrobotics/models/aws_robomaker_warehouse_shelff_01/4</uri>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri>
       <name>aws_robomaker_warehouse_ShelfF_01_1</name>
       <pose>-0.74346828753671801 -0.059500297180104633 -0.18097999691963196 0 0 1.5621900430643048</pose>
     </include>
     <include>
-      <uri>file:///home/ros2/.gz/fuel/fuel.gazebosim.org/openrobotics/models/aws_robomaker_warehouse_shelff_01/4</uri>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri>
       <name>aws_robomaker_warehouse_ShelfF_01_1_1</name>
       <pose>-0.82243503121136552 -4.1072803693005211 -0.18097999691963196 0 0 1.5621900430643045</pose>
     </include>
