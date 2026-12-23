@@ -96,6 +96,16 @@
         </collision>
     </link>
 
+    <link name="imu_link">
+        <visual>
+            <geometry>
+                <box size="${imu_length} ${imu_width} ${imu_height}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="black" />
+        </visual>
+    </link>
+
     <gazebo reference="caster_wheel_link">
         <mu1>0.0</mu1>
         <mu2>0.0</mu2>
@@ -135,6 +145,12 @@
         <parent link="base_link" />
         <child link="lidar_link" />
         <origin xyz="${chassis_length/4} 0 ${chassis_height/2}" rpy="0 0 0"></origin>
+    </joint>
+
+    <joint name="base_imu_link" type="fixed">
+        <parent link="base_link" />
+        <child link="imu_link" />
+        <origin xyz="0 0 0" rpy="0 0 0"></origin>
     </joint>
 
 </robot>
