@@ -19,6 +19,7 @@
             <gz_frame_id>lidar_link</gz_frame_id>
             <topic>scan</topic>
             <update_rate>10</update_rate>
+            <always_on>true</always_on>
 
             <lidar>
                 <scan>
@@ -50,6 +51,7 @@
             <topic>imu</topic>
             <update_rate>100</update_rate>
             <visualize>true</visualize>
+            <always_on>true</always_on>
 
             <imu>
                 <angular_velocity>
@@ -64,8 +66,6 @@
                             <precision>0.0</precision>
                         </noise>
                     </x>
-                </angular_velocity>
-                <angular_velocity>
                     <y>
                         <noise type="gaussian">
                             <mean>0.0</mean>
@@ -77,8 +77,6 @@
                             <precision>0.0</precision>
                         </noise>
                     </y>
-                </angular_velocity>
-                <angular_velocity>
                     <z>
                         <noise type="gaussian">
                             <mean>0.0</mean>

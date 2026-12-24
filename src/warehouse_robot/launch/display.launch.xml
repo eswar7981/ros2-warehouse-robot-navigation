@@ -61,4 +61,11 @@
            output="screen">
      </node>
 
+     <node pkg="ros_gz_bridge"
+           exec="parameter_bridge"
+           name="imu_bridge"
+           args="/imu@sensor_msgs/msg/Imu@gz.msgs.IMU"
+           output="screen">
+     </node>
+
 </launch>
