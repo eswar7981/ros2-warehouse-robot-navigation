@@ -2,3 +2,4 @@
 build/
 install/
 log/
+src/warehouse_robot/imu_analysis/data/
