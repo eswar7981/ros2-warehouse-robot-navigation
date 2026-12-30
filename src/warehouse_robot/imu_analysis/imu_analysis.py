@@ -24,6 +24,7 @@ reader.open(storage_options, converter_options)
 
 imu_type = get_message("sensor_msgs/msg/Imu")
 
+imu_msgs = []
 imu_timestamps = []
 imu_angular_velocity_x = []
 imu_angular_velocity_y = []
@@ -39,6 +40,7 @@ while reader.has_next():
 
     if topic == "/imu":
         imu_msg = deserialize_message(data, imu_type)
+        imu_msgs.append(imu_msg)
         imu_timestamp=(
             imu_msg.header.stamp.sec * 1_000_000_000
           + imu_msg.header.stamp.nanosec
@@ -107,4 +109,18 @@ print(f"Min Z: {np.min(imu_linear_acceleration_z):.3f} m/s²")
 print(f"Max Z: {np.max(imu_linear_acceleration_z):.3f} m/s²")
 print(f"Std Z: {np.std(imu_linear_acceleration_z):.3f} m/s²")
 
-print(f"Total IMU messages: {len(imu_timestamps)}")
+group_size = len(imu_msgs) // 4
+
+for i in range(0, len(imu_msgs), group_size):
+    group = imu_msgs[i:i + group_size]
+
+    angular_velocity_x = [
+        msg.angular_velocity.x for msg in group
+    ]
+ 
+    print(f"\nGroup {i // group_size + 1}")
+    print(f"Samples: {len(group)}")
+    print(f"Mean: {np.mean(angular_velocity_x):.6f}")
+    print(f"Standard deviation: {np.std(angular_velocity_x):.6f}")
+
+print(f"\nTotal IMU messages: {len(imu_msgs)}")
