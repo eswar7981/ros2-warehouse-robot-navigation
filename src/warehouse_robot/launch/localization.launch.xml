@@ -6,6 +6,8 @@
     <let name="amcl_params_file"
          value="$(find-pkg-share warehouse_robot)/config/amcl.yaml" />
 
+    <let name="ekf_params_file"
+         value="$(find-pkg-share warehouse_robot)/config/ekf.yaml" />
 
     <!-- Map Server -->
 
@@ -47,6 +49,20 @@
 
         <param name="node_names"
                value="['map_server', 'amcl']" />
+
+    </node>
+
+    <!-- EKF -->
+
+    <node pkg="robot_localization"
+          exec="ekf_node"
+          name="ekf_filter_node"
+          output="screen">
+
+        <param from="$(var ekf_params_file)" />
+
+        <param name="use_sim_time"
+           value="true" />
 
     </node>
 

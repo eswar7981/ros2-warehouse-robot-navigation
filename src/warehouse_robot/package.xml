@@ -76,4 +76,7 @@
     <build_type>ament_cmake</build_type>
   </export>
 
+  <!-- EKF -->
+  <exec_depend>robot_localization</exec_depend>
+
 </package>
